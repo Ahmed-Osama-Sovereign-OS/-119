@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نتائج الشهادات الأزهرية</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #fcf9f2; text-align: center; margin: 0; padding: 20px; }
+        .container { background: white; max-width: 700px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .header { background: #7b8d7d; color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .btn { display: block; width: 90%; margin: 15px auto; padding: 15px; background: #c5a034; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .hidden { display: none; }
+        input, select { width: 40%; padding: 10px; margin: 5px; border: 1px solid #ccc; border-radius: 5px; }
+        #search-btn { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+        .result-box { color: red; font-weight: bold; margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<!-- الصفحة الأولى -->
+<div id="page1" class="container">
+    <div class="header"><h1>نتائج الشهادات الأزهرية</h1></div>
+    <button class="btn" onclick="showPage2()">نتيجة الشهادة الإعدادية للفصل الدراسي الأول للعام 2026/2025</button>
+    <button class="btn">نتيجة الشهادة الابتدائية للفصل الدراسي الأول للعام 2026/2025</button>
+</div>
+
+<!-- الصفحة الثانية -->
+<div id="page2" class="container hidden">
+    <div class="header"><h2>نتيجة الشهادة الإعدادية</h2></div>
+    <input type="text" id="seatInput" placeholder="ادخل رقم الجلوس">
+    <select id="governorate">
+        <option>اختر المحافظة</option>
+        <option>القاهرة</option><option>الجيزة</option><option>المنوفية</option><option>الدقهلية</option>
+        <option>الإسكندرية</option><option>الشرقية</option><option>الغربية</option><option>القليوبية</option>
+        <option>كفر الشيخ</option><option>البحيرة</option><option>دمياط</option><option>بورسعيد</option>
+        <option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option>
+        <option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option>
+        <option>قنا</option><option>الأقصر</option><option>أسوان</option><option>الفيوم</option>
+        <option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+    </select>
+    <br>
+    <button id="search-btn" onclick="showResult()">بحث عن النتيجة</button>
+    <div id="resultOutput" class="result-box"></div>
+</div>
+
+<script>
+    function showPage2() {
+        document.getElementById('page1').classList.add('hidden');
+        document.getElementById('page2').classList.remove('hidden');
+    }
+    function showResult() {
+        document.getElementById('resultOutput').innerHTML = "اسم الطالب: مصطفي محمود عبد الحكيم ابرهيم عوض <br> النتيجة: راسب";
+    }
+</script>
+
+</body>
+</html>
